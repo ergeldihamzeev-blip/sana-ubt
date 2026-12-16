@@ -723,7 +723,7 @@ function deckSection7(id,key,label){
  return '<section id="'+id+'">'+spread(title(label),wrap('pager7',arrows7(key)))+'<div id="'+key+'" aria-live="polite" class="deck7" ontouchstart="this.sx=event.touches[0].clientX" ontouchend="let dx=this.sx-event.changedTouches[0].clientX;if(Math.abs(dx)>60)this.closest(\'section\').querySelectorAll(\'.pager7 button\')[dx>0?1:0].click()">'+deck7(key)+'</div></section>'
 }
 const features7=[
- ['quiz','Пробное ЕНТ|Сынақ ҰБТ|Mock UNT','Ответь на 120 вопросов за 240 минут и посмотри баллы по предметам.|240 минутта 120 сұраққа жауап беріп, әр пәннің ұпайын көр.|Answer 120 questions in 240 minutes and see your score by subject.'],
+ ['chart','Жеке оқу жоспары|Жеке оқу жоспары|Personal study plan','Төрт аптаға жоспар құрып, күн сайынғы прогресті бақыла.|Төрт аптаға жоспар құрып, күн сайынғы прогресті бақыла.|Set a four-week plan and track your daily progress.'],
  ['chart','Прогресс по неделям|Апталық жетістік|Weekly progress','Следи за выполненными заданиями и сравнивай результаты с целью.|Орындалған тапсырмаларды бақылап, нәтижені мақсатыңмен салыстыр.|Track completed work and compare your scores with your goal.'],
  ['team','Работа с куратором|Куратормен жұмыс|Tutor tools','В демо можно попробовать обе роли и проверить, как работает обратная связь.|Демода екі рөлді де таңдап, кері байланысты тексер.|Try both roles in the demo and explore feedback.'],
  ['book','Учебные материалы|Оқу материалдары|Study materials','Открой программу любого предмета и посмотри первое видео без входа.|Кез келген пәнді ашып, алғашқы видеоны тіркелмей көр.|Preview any course and its first lesson without signing in.'],
@@ -792,8 +792,8 @@ function footer7(){
 function landing(){
 return `<main class="wrap front"><div class="mast"><div class="slogan"><span class="eyetext">${I('ai')} ${t('ҰБТ-ға жүйелі дайындық|ҰБТ-ға жүйелі дайындық|Structured UNT preparation')}</span><h1>${t('<em>140 балға</em><br>өз жолың|<em>140 балға</em><br>өз жолың|Your path to<br><em>140 points</em>')}</h1>${P('Пәндеріңді таңдап, апта сайын жүйелі дайындал.|Пәндеріңді таңдап, апта сайын жүйелі дайындал.|Choose your subjects and prepare consistently each week.')}${row(B(user&&(mod||data.ready)?'Мой кабинет|Жеке кабинет|Workspace':'Начать подготовку|Курсқа қосылу|Start preparing',user?"visit6('setup')":"jump('plans')",'primary','arrow'))}</div>${academy()}</div>
 ${ticker7()}${facts6()}${benefits7()}${results7()}${deadline7()}${plans7()}${format6()}
-<section id="courses"><div class="spread">${title('Каталог курсов|Курстар каталогы|Course catalog')}${row([allCourses,mustCopy,optCopy].map((x,i)=>B(x,'catalogGroup='+i+';render();jump("courses")'.replace('"courses"',"'courses'"),catalogGroup===i?'selected':'plain')).join(''))}</div>${tiles()}</section>
-${faq7()}${lead7(1)}${footer7()}</main>`
+
+${faq7()}${footer7()}</main>`
 }
 function lesson(i){subject=i
  if(user&&page==='welcome6'&&!mod&&!CORE.includes(i)&&(!data.ready||!FIVE.includes(i))){
