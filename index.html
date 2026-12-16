@@ -709,16 +709,17 @@ function benefits7(){return '<section class="overview7">'+title('Всё для �
  ['play','Теория в видео|Бейнесабақтар|Video lessons'],['clock','Гибкое расписание|Икемді кесте|Flexible hours'],['quiz','Практика онлайн|Онлайн жаттығу|Online practice'],['device7','На любом устройстве|Кез келген құрылғыда|Any device']
  ].map(([ic,l])=>'<div>'+I(ic)+t(l)+'</div>').join(''))+'</section>'+deckSection7('benefits','features',advantages7+'')}
 const samples7=[
- ['Аружан',0,1,[16,8,9,42,44],'Повторить проценты и уравнения|Пайыз бен теңдеуді қайталау|Review percentages and equations'],
- ['Дамир',0,2,[18,9,9,47,42],'Закрепить механику|Механиканы бекіту|Revisit mechanics'],
- ['Айша',3,4,[17,10,8,43,41],'Потренироваться в расчётах по химии|Химиялық есептер шығару|Practice chemistry calculations'],
- ['Мирас',9,10,[19,9,10,45,48],'Составить хронологию событий|Оқиғаларды ретімен жазу|Build a timeline of events']]
+ ['Оқушы 1',65,128,'Грантқа түсті|Грантқа түсті|Admitted on a grant'],
+ ['Оқушы 2',67,132,'132 балл жинады|132 балл жинады|Scored 132 points'],
+ ['Оқушы 3',59,136,'136 балл жинады|136 балл жинады|Scored 136 points'],
+ ['Оқушы 4',69,124,'Соңғы ҰБТ-да 124 балл жинады|Соңғы ҰБТ-да 124 балл жинады|Scored 124 on the final UNT']]
 function results7(){return deckSection7('results','stories','Оқушылардың нәтижелері|Оқушылардың нәтижелері|Student results')}
 function deck7(key){
  let k=slides7[key]
  if(key==='stories'){
- const [name,a,b,scores,tip]=samples7[k],sum=scores.reduce((m,n)=>m+n,0)
- return wrap('people7',samples7.map(([n],j)=>B(n,"step7('stories',"+j+")",j===k?'selected':'plain')).join(''))+wrap('story7',wrap('storyScore7',tag('DEMO · '+name)+'<strong>'+sum+'<small> / 140</small></strong>'+P(t(tip))+row(B('Видеоурок|Бейнесабақ|Video lesson','sample7('+b+')','','play')+B(more7,"report7("+k+")",'plain')))+wrap('bars7',[...CORE,a,b].map((s,j)=>'<div>'+spread('<span>'+nameOf(s)+'</span>','<b>'+scores[j]+' / '+maxima[s]+'</b>')+'<div><i style="width:'+scores[j]*100/maxima[s]+'%"></i></div></div>').join('')))
+  const [name,start,score,story]=samples7[k]
+  return wrap('people7',samples7.map(([n],j)=>B(n,"step7('stories',"+j+")",j===k?'selected':'plain')).join(''))+
+  wrap('story7',wrap('storyScore7',tag(name)+'<strong>'+score+'<small> / 140</small></strong>'+P('Бастапқы сынақта '+start+' балл. '+t(story))))
  }
  let list=key==='features'?features7:news7
  return wrap('cards7',[0,1,2].map(n=>{const j=(k+n)%list.length,[ic,l,txt]=list[j];return '<article>'+spread(I(ic),'<small>0'+(j+1)+'</small>')+h(l)+P(txt)+(key==='news'?B(more7,'read7('+j+')','plain','arrow'):'')+'</article>'}).join(''))
