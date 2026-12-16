@@ -66,6 +66,9 @@ dialog{background:var(--bg);color:inherit;padding:25px;border:0;width:min(455px,
 @media print{body:has(dialog[open]) #app,dialog button{display:none}dialog{position:static;max-height:none}}
 
 
+iframe[data-lesson]{display:block;min-height:202px}
+#videoSwitch[hidden]{display:none}
+.slogan h1{letter-spacing:-.042em;word-spacing:.035em}
 </style><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
 const $=s=>document.querySelector(s),storage=(()=>{try{return localStorage}catch{return {}}})(),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let lang=storage.lang||({kk:1,en:2,ru:0}[navigator.language.slice(0,2)]??0),theme=storage.theme||'light'
@@ -398,16 +401,19 @@ function studentHome(){
 function monitorPlayer(){
  const frame=document.querySelector('iframe[data-lesson]')
  if(!frame)return
- const status=document.querySelector('#videoStatus')
+ const status=document.querySelector('#videoStatus'),toggle=document.querySelector('#videoSwitch')
+ const play=t('▶ Смотреть урок|▶ Сабақты көру|▶ Play lesson')
+ toggle.textContent=play
  function message(str){if(frame.isConnected)status.textContent=t(str)}
  const timeout=setTimeout(()=>message('Плеер долго загружается. Открой урок на YouTube или повтори попытку.|Плеер баяу жүктелуде. Сабақты YouTube-та аш немесе қайталап көр.|Slow connection. Watch on YouTube or try again.'),12000)
  function connect(){
  if(!frame.isConnected||frame.dataset.connected||!window.YT?.Player)return
  frame.dataset.connected='1'
  new YT.Player(frame,{events:{
- onReady(){clearTimeout(timeout);message('Нажми ▶ для просмотра|Көру үшін ▶ бас|Press ▶ to watch')},
- onStateChange(e){if(e.data===1||e.data===0){clearTimeout(timeout);message('||')}},
- onError(e){clearTimeout(timeout);message('Встроенное видео недоступно. Открой урок на YouTube.|Бейне қолжетімсіз. Сабақты YouTube-та аш.|Video unavailable here. Watch on YouTube.');if(frame.isConnected){status.textContent+=' ('+e.data+')';frame.hidden=true;frame.style.display='none'}}
+ onReady(e){clearTimeout(timeout);message('||');toggle.hidden=false
+ toggle.onclick=()=>{const p=e.target;if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo()}},
+ onStateChange(e){toggle.textContent=e.data===1?t('Ⅱ Пауза|Ⅱ Кідірту|Ⅱ Pause'):play;if(e.data===1||e.data===0){clearTimeout(timeout);message('||')}},
+ onError(e){toggle.hidden=true;clearTimeout(timeout);message('Встроенное видео недоступно. Открой урок на YouTube.|Бейне қолжетімсіз. Сабақты YouTube-та аш.|Video unavailable here. Watch on YouTube.');if(frame.isConnected){status.textContent+=' ('+e.data+')';frame.hidden=true;frame.style.display='none'}}
  }})
  }
  if(window.YT?.Player)connect()
@@ -424,7 +430,7 @@ function videoUnit(id,label){
  const url='https://www.youtube.com/watch?v='+id,query='https://www.youtube.com/results?search_query='+encodeURIComponent(label)
  const hosted=/^https?:$/.test(location.protocol)
  const player=hosted?`<iframe data-lesson="1" src="https://www.youtube.com/embed/${id}?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;origin=${encodeURIComponent(location.origin)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${esc(label)}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<a class="thumb" href="${url}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.remove()"><b>▶ YouTube</b></a>`
- return card(h(esc(label).replaceAll('|','&#124;'))+player+(hosted?'<div class="spread"><small id="videoStatus" aria-live="polite">'+t('Загрузка плеера…|Плеер жүктелуде…|Loading player…')+'</small>'+B('Перезапустить|Қайта қосу|Retry','openBlock(weekId,0)','plain')+'</div>':'')+row('<a class="ytlink" target="_blank" rel="noopener" href="'+url+'">'+t('Смотреть на YouTube|YouTube-та көру|Watch on YouTube')+'</a><a href="'+query+'" target="_blank" rel="noopener">'+t('Найти по названию|Атауы бойынша іздеу|Search by title')+'</a>')+'<input aria-label="YouTube URL" readonly onclick="this.select()" value="'+url+'">'+B('Урок просмотрен|Сабақты көрдім|Mark watched','watched()','primary'))
+ return card(h(esc(label).replaceAll('|','&#124;'))+player+(hosted?'<div class="spread"><button class="primary" id="videoSwitch" type="button" hidden></button><small id="videoStatus" aria-live="polite">'+t('Загрузка плеера…|Плеер жүктелуде…|Loading player…')+'</small>'+B('Перезапустить|Қайта қосу|Retry','openBlock(weekId,0)','plain')+'</div>':'')+row('<a class="ytlink" target="_blank" rel="noopener" href="'+url+'">'+t('Смотреть на YouTube|YouTube-та көру|Watch on YouTube')+'</a><a href="'+query+'" target="_blank" rel="noopener">'+t('Найти по названию|Атауы бойынша іздеу|Search by title')+'</a>')+'<input aria-label="YouTube URL" readonly onclick="this.select()" value="'+url+'">'+B('Урок просмотрен|Сабақты көрдім|Mark watched','watched()','primary'))
 }
 function months(){let n=progressOf(subject),extraIds=bank.map((x,i)=>i>=baseSize&&x.s===subject?i:-1).filter(i=>i>=0)
 return go('courses',courses,'plain back','book')+title(subjects[subject])+card(spread(tag(t(monthLabel)),tag(n+' / 16'))+bar(n,16)+weeks.filter(w=>w.s===subject).map(w=>wrap('line','<small>0'+(w.w+1)+'</small><b>'+esc(w.title)+'</b>'+I('book'))).join('')+go('month','Открыть месяц|Айды ашу|Open month','primary'))+(extraIds.length?B(types.custom,'practice('+JSON.stringify(extraIds)+",'custom')"):'')}
