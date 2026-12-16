@@ -69,6 +69,148 @@ dialog{background:var(--bg);color:inherit;padding:25px;border:0;width:min(455px,
 iframe[data-lesson]{display:block;min-height:202px}
 #videoSwitch[hidden]{display:none}
 .slogan h1{letter-spacing:-.042em;word-spacing:.035em}
+:root{--lift:0 8px 30px #1339850a,0 2px 4px #143c8f04;--mist:#dfedff;--halo:#accfff;--sky:#2657ff;--ink:#0b1940;--blue:#2051f6;--button:#1c4df7}
+html.dark{--mist:#152958;--halo:#244990;--ink:#f4f8ff;--blue:#8ab4ff;--sky:#a3ccff}
+body{letter-spacing:-.01em}
+header{padding:14px 0;background:linear-gradient(var(--bg),transparent);border:0;backdrop-filter:none;pointer-events:none}
+header .bar{pointer-events:auto;min-height:72px;background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 7px 25px #18488c0a;border:1px solid var(--line);border-radius:24px;padding:9px 14px 9px 23px}
+.bar .row{flex-wrap:nowrap}
+.bar .plain,.links .plain{border-radius:14px}
+.bar .primary,.slogan button,.content .primary{border-radius:15px}
+.bar .primary,.slogan .primary,.nextClass button{flex-direction:row-reverse}
+.brand,.bar .brand{font-size:28px;letter-spacing:-.055em;gap:7px;padding:0;font-weight:900}
+.brand span,.brand svg{transition:transform .48s cubic-bezier(.22,1.5,.4,1)}
+.brand svg,.bar .brand svg{width:39px;height:39px}
+.brand:hover,.brand:focus-visible{background:transparent;color:var(--blue)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.brand:hover svg,.brand:focus-visible svg{transform:translateY(-3px) rotate(-13deg) scale(1.12)}
+.brand:hover span{transform:translateX(4px)}
+.brand:hover svg path:first-child{animation:openBook .8s ease-in-out infinite alternate}
+.slogan .primary:hover svg{transform:translateX(4px)}
+.subject:hover .glyph,.facts6 button:hover span{transform:rotate(-8deg) scale(1.1)}
+}
+@keyframes openBook{to{transform:translateY(-4px)}}
+.links .startLink,.bar .account{background:var(--soft);color:var(--blue)}
+.bar .account{padding:5px 13px 5px 6px;border-radius:24px}
+.links svg{width:16px;color:var(--blue)}
+.links .plain{gap:5px}
+.front{padding-top:9px}
+.mast{position:relative;grid-template-columns:51% 49%;padding:clamp(36px,4.4vw,66px) 3% clamp(36px,4.4vw,66px) 5.3%;background:radial-gradient(ellipse 48% 98% at 77% 58%,var(--halo),transparent 78%),linear-gradient(105deg,var(--surface),var(--mist));border-radius:36px;overflow:hidden;border:1px solid var(--line)}
+.mast:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#628bde26 1px,transparent 1px),linear-gradient(90deg,#628bde26 1px,transparent 1px);background-size:41px 41px;mask-image:linear-gradient(90deg,transparent 18%,black);z-index:-1}
+.eyetext{background:var(--bg);border-radius:30px;padding:8px 13px;box-shadow:var(--lift);font-size:14px;letter-spacing:0}
+.eyetext svg{width:18px;height:18px}
+.slogan{padding:0;z-index:2}
+.slogan h1{font-size:clamp(56px,5.7vw,83px);line-height:1.06;letter-spacing:-.045em;margin:25px 0 31px}
+.slogan h1 em{position:relative;display:inline-block}
+.slogan h1 em:after{content:"";position:absolute;left:3%;right:1%;height:.18em;bottom:-.17em;border-top:.065em solid #629bff;border-radius:50%;transform:rotate(-2deg);transform-origin:left;animation:underline6 1s .35s both}
+.slogan p{max-width:430px;font-size:clamp(17px,1.35vw,20px)}
+.slogan button{min-height:54px;padding:13px 18px}
+.slogan .plain{background:var(--bg)}
+.primary{box-shadow:0 7px 18px #204cff2b,inset 0 1px 1px #ffffff50;background:linear-gradient(150deg,#316aff,#163feb)}
+.slogan svg,.glyph,.facts6 span,.schedule6 svg{transition:transform .35s}
+.academy{position:relative;color:var(--sky);width:100%;justify-self:center}
+.scene{width:100%;height:auto;display:block;overflow:visible}
+.cap6{animation:hover6 5s ease-in-out infinite}
+.flight{animation:orbit6 40s linear infinite}
+.tassel{transform-origin:444px 211px;animation:sway6 3s ease-in-out infinite alternate}
+.glints{animation:light6 2.5s ease-in-out infinite alternate}
+.float6{position:absolute;font-size:clamp(13px,1.15vw,17px);background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);padding:10px 15px;box-shadow:0 14px 27px #09297c20;border:1px solid var(--bg);border-radius:17px;animation:float6 5s ease-in-out infinite}
+.float6 svg{color:var(--blue);width:24px;height:24px}
+.one6{left:-2%;top:12%;animation-delay:-2.4s}
+.two6{right:0;bottom:18%}
+.float6:hover{animation-play-state:paused}
+@keyframes hover6{0%,100%{transform:translateY(0)}50%{transform:translateY(-17px)}}
+@keyframes float6{50%{translate:0 -8px}}
+@keyframes orbit6{to{stroke-dashoffset:-480}}
+@keyframes sway6{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+@keyframes light6{from{opacity:.38}to{opacity:1}}
+@keyframes underline6{from{transform:scaleX(0)}}
+@keyframes arrive6{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mast,.content>h2,.nextClass,.electBox,.enrolIntro,.tutor,dialog[open],.moduleRows .card{animation:arrive6 .5s cubic-bezier(.2,.75,.3,1) both}
+.facts6{margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:26px;box-shadow:var(--lift);overflow:hidden;padding:18px 0}
+.facts6 button{border:0;gap:17px;text-align:left;padding:6px;position:relative;border-radius:0}
+.facts6 button+button:before{content:'';position:absolute;left:0;top:10%;height:80%;width:1px;background:var(--line)}
+.facts6 b{display:block;font-size:34px;line-height:1.16;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.facts6 span{background:var(--soft);width:54px;height:54px;display:grid;place-items:center;border-radius:18px;color:var(--blue)}
+.facts6 svg{width:27px;height:27px}
+.facts6 button:nth-child(2) span{background:#e4f8f4;color:#0d9284}
+.facts6 button:nth-child(3) span{background:#eeeaff;color:#7251d7}
+.facts6 button:nth-child(4) span{background:#fff2d7;color:#b56800}
+.front h2{letter-spacing:-.04em}
+.front section,.front section+section{padding:54px 0 10px}
+.format6{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.plan6,.graph,.weekBars{border-radius:26px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--lift);padding:24px}
+.graph:before{display:none}
+.plan6 select{flex:1;max-width:55%;font-size:14px;padding:10px}
+.schedule6{display:grid;margin-top:15px;gap:8px}
+.schedule6 button{justify-content:flex-start;text-align:left;padding:10px;border:1px solid transparent;background:var(--surface);font-size:15px}
+.schedule6 button:hover{background:var(--soft);border-color:var(--line)}
+.schedule6 button span{color:var(--blue);padding:10px;background:var(--bg);border-radius:12px}
+.schedule6 b{display:block}
+.schedule6 small{font-size:12px;font-weight:500}
+.schedule6 svg{margin-left:auto;color:var(--blue);margin-right:8px}
+.schedule6 button:hover svg{transform:translateX(5px)}
+.front footer{margin:50px 0 24px}
+@supports(animation-timeline:view()){
+.front .subject,.school,.format6>*{animation:arrive6 linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+}
+.subject,.pickrow,.school,.card,.electBox,.tutor,.messenger,.moduleSteps button{box-shadow:var(--lift)}
+.subject{background:radial-gradient(ellipse at 10% 0%,var(--soft),transparent 67%),var(--bg)}
+.subject .spread:first-child small{color:var(--blue)}
+.subject .spread:last-child{border-top:1px solid var(--line);padding-top:11px}
+.glyph{background:var(--button);color:white;box-shadow:0 6px 14px #194bff25}
+.glyph.g1,.glyph.g5,.glyph.g8,.glyph.g12{background:#047f8d;color:white}
+.glyph.g2,.glyph.g6,.glyph.g10,.glyph.g15{background:#694ed9;color:white}
+.glyph.g3,.glyph.g7,.glyph.g13{background:#1463b7;color:white}
+.layout{padding-top:13px;gap:2.4vw}
+.layout aside{border-radius:24px;background:var(--bg);box-shadow:var(--lift)}
+aside button.selected{background:linear-gradient(125deg,#2c64ff,#163fe1);box-shadow:0 4px 12px #214eff24}
+.content>h2,.content>.spread h2{letter-spacing:-.036em}
+.content>small{justify-self:start;padding:5px 11px;border-radius:20px;background:var(--surface);color:var(--muted)}
+.nextClass{overflow:hidden;background:linear-gradient(125deg,#102e9d,#1f56fd 65%,#3e83ff)}
+.nextClass h3,.nextClass .chip,.nextClass p{max-width:66%}
+.nextClass:before{animation:float6 6s infinite}
+@property --pct{syntax:'<percentage>';inherits:false;initial-value:0%}
+.progress6{position:absolute;right:5%;top:30%;width:26%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#8afae1 var(--pct),#ffffff36 0);display:grid;place-items:center;animation:progress6 1.2s ease-out}
+.progress6 b{border-radius:50%;width:86%;height:86%;display:grid;place-items:center;background:#1d51e2;color:white;font-size:clamp(16px,2vw,31px)}
+@keyframes progress6{from{--pct:0%}}
+.weekBars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:16px}
+.weekBars button{display:grid;grid-template-columns:1fr auto;text-align:left;font-size:14px;padding:10px;gap:9px;border:0}
+.weekBars b{color:var(--blue)}
+.segments6{display:flex;gap:3px;grid-column:1/-1;grid-row:2;height:25px}
+.segments6 i{background:var(--line);flex:1;border-radius:4px;animation:segment6 .42s ease-out both;animation-delay:calc(var(--j)*26ms);transform-origin:bottom}
+.segments6 .filled{background:var(--blue)}
+@keyframes segment6{from{transform:scaleY(.12)}}
+@media(max-width:1160px){
+.bar .links .plain{padding:8px;font-size:14px}.bar .startLink{display:none}
+.mast{padding-inline:4% 2%}.slogan button{font-size:14px;padding:11px 12px}.format6{gap:14px}.plan6,.graph{padding:16px}.facts6 button{gap:11px}
+}
+@media(max-width:960px){
+.mast{grid-template-columns:1fr;padding:36px 5% 12px;gap:2px;background:radial-gradient(ellipse 65% 45% at 52% 78%,var(--halo),transparent),linear-gradient(var(--surface),var(--mist))}
+.slogan h1{font-size:clamp(38px,8vw,62px);margin:16px 0 23px}
+.academy{max-width:465px}.slogan p{font-size:16px}.format6{grid-template-columns:1fr}.graph{width:100%}.facts6 button{flex-direction:column;text-align:center}.facts6 small{font-size:13px}
+header{padding:8px 0}.bar .account{padding:3px}.bar .row{gap:3px}header .bar{padding:6px 10px 6px 15px;min-height:62px;border-radius:19px}
+.bar .brand{font-size:23px}.bar .brand svg{width:32px;height:32px}
+.front{padding-top:5px}.front section,.front section+section{padding-top:32px}
+nav{border-radius:19px 19px 0 0;box-shadow:0 -7px 22px #09297c0c}
+}
+@media(max-width:680px){
+.mast{border-radius:24px;padding:25px 12px 5px;gap:7px}.eyetext{font-size:12px;padding:6px 10px}
+.slogan h1{font-size:clamp(34px,10.5vw,55px)}.slogan p{font-size:15px;max-width:95%}
+.slogan .row{gap:6px;margin-top:15px}.slogan button{min-height:45px;font-size:13px;padding:9px 10px;gap:5px}.slogan button svg{width:16px}
+.float6{font-size:12px;padding:7px 9px;gap:5px;min-height:36px;border-radius:12px}.float6 svg{width:17px;height:17px}.one6{left:0;top:8%}.two6{bottom:12%}
+.facts6{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px;gap:6px;margin-top:13px;border-radius:21px}
+.facts6 button{flex-direction:row;justify-content:start;text-align:left;gap:9px;padding:9px 6px}
+.facts6 b{font-size:24px}.facts6 small{font-size:12px}.facts6 span{width:38px;height:38px;border-radius:12px;flex:none}.facts6 svg{width:21px;height:21px}.facts6 button+button:before{display:none}
+.weekBars{grid-template-columns:1fr 1fr;gap:5px;padding:6px}.weekBars button{padding:9px}.segments6{height:18px;gap:2px}
+.plan6,.graph{padding:14px;border-radius:20px}.plan6 select{font-size:13px}.plan6 h3{font-size:16px}.format6{margin-top:15px}
+.front h2{font-size:26px}.bar .primary{padding:9px 13px;font-size:14px}
+.progress6{top:28%}.nextClass h3{font-size:23px}
+}
+@media(max-width:390px){
+.bar .brand{font-size:20px;gap:4px}.bar .brand svg{width:27px;height:27px}.bar .row button{padding-inline:6px;font-size:13px}
+header .bar{padding-inline:9px}.slogan button svg{display:none}.slogan button{padding-inline:8px}
+}
 </style><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
 const $=s=>document.querySelector(s),storage=(()=>{try{return localStorage}catch{return {}}})(),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let lang=storage.lang||({kk:1,en:2,ru:0}[navigator.language.slice(0,2)]??0),theme=storage.theme||'light'
@@ -106,9 +248,9 @@ async function logout(){if(!isDemo)await queue;stopAudio();end=0;remaining=durat
 const menus={home:['Главная|Басты|Home','home'],courses:[courses,'book'],test:['Тесты|Тесттер|Tests','quiz'],ai:['SANA AI','ai'],stats:['Аналитика|Талдау|Analytics','chart'],errors:['Банк ошибок|Қателер|Mistakes','quiz'],rank:['Рейтинг|Рейтинг|Ranking','star'],calendar:['План|Жоспар|Planner','clock'],notes:['Заметки|Жазбалар|Notes','book'],focus:['Focus','clock'],battle:['Battle','star'],uni:['Университеты|Университеттер|Universities','book'],feed:['Сообщество|Қауымдастық|Community','team'],chat:['Сообщения|Хабарлар|Messages','chat'],profile:[profile,'user'],students:['Ученики|Оқушылар|Students','team'],create:['Конструктор|Құрастыру|Create tests','quiz'],reports:['Отчёты|Есептер|Reports','chart']}
 const pages=()=>mod?'home students create reports courses calendar feed chat profile'.split(' '):Object.keys(menus).slice(0,15)
 function links(arr){return arr.map(k=>go(k,menus[k][0],'plain '+((page==k||k=='courses'&&['lesson','month','week'].includes(page)||k=='test'&&['solve','result'].includes(page))?'selected':''),menus[k][1])).join('')}
-function menu(){pop('SANA','<div class="menu">'+(user?links(pages())+B('Выйти|Шығу|Log out','logout()','plain'):B(courses,"jump('courses')",'plain')+B('SANA AI',"jump('ai')",'plain')+B('Университеты|Университеттер|Universities',"jump('uni')",'plain'))+B('Настройки|Баптаулар|Settings','prefs()','plain','moon')+'</div>')}
+function menu(){pop('SANA','<div class="menu">'+(user?links(pages())+B('Выйти|Шығу|Log out','logout()','plain'):B(courses,"jump('courses')",'plain')+B('SANA AI',"jump('ai')",'plain','ai')+B('Университеты|Университеттер|Universities',"jump('uni')",'plain'))+B('Настройки|Баптаулар|Settings','prefs()','plain','moon')+'</div>')}
 function route(p){modal.close();if(page==='setup'&&p==='profile'&&!data.ready)return;if(page==='profile'&&p!=='profile')draftImage='';if(p==='notes'&&page!=='notes')filter=-1;if(user&&!mod&&!data.ready&&p!='setup'){after=p;p='setup'}page=p;render();scrollTo(0,0)}
-function render(){palette();document.documentElement.lang=['ru','kk','en'][lang];$('#app').innerHTML=header()+(page==='setup'?setup():user?'<div class="wrap layout"><aside>'+links(pages().slice(0,6))+'<hr>'+links(pages().slice(6))+'<hr>'+B('Выйти|Шығу|Log out','logout()','plain')+'</aside><main class="content stack">'+(isDemo?'<small>'+t(demo)+' · '+(mod?t('Модератор|Модератор|Moderator'):t('Ученик|Оқушы|Student'))+'</small>':'')+(menus[page]&&page!='home'?title(menus[page][0]):'')+view()+'</main></div><nav>'+links(pages().slice(0,4))+B(more,'menu()','plain','menu')+'</nav>':landing());let log=$('.conversation');if(log)log.scrollTop=log.scrollHeight;movement();monitorPlayer();if(user&&page==='uni')searchSchools(searchUni)}
+function render(){palette();document.documentElement.lang=['ru','kk','en'][lang];$('#app').innerHTML=header()+(page==='welcome6'?landing():page==='setup'?setup():user?'<div class="wrap layout"><aside>'+links(pages().slice(0,6))+'<hr>'+links(pages().slice(6))+'<hr>'+B('Выйти|Шығу|Log out','logout()','plain')+'</aside><main class="content stack">'+(isDemo?'<small>'+t(demo)+' · '+(mod?t('Модератор|Модератор|Moderator'):t('Ученик|Оқушы|Student'))+'</small>':'')+(menus[page]&&page!='home'?title(menus[page][0]):'')+view()+'</main></div><nav>'+links(pages().slice(0,4))+B(more,'menu()','plain','menu')+'</nav>':landing());let log=$('.conversation');if(log)log.scrollTop=log.scrollHeight;movement();monitorPlayer();if(user&&page==='uni')searchSchools(searchUni)}
 const options=(arr,val)=>arr.map(([k,v])=>'<option value="'+k+'" '+(k==val?'selected':'')+'>'+esc(t(v))+'</option>').join('')
 let end=0,remaining=1500,duration=1500
 const time=()=>end?Math.max(0,Math.ceil((end-Date.now())/1000)):remaining,clock=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0')
@@ -155,7 +297,7 @@ let after='home',chosen=[],weekId=0,block=0,battleSize=10,filter=-1,selectedDate
 const nameOf=i=>t(subjects[i]),wrap=(c,s)=>'<div class="'+c+'">'+s+'</div>',spread=(a,b)=>wrap('spread',a+b),tag=x=>'<span class="chip">'+x+'</span>',bar=(n,total=100)=>'<progress value="'+n+'" max="'+total+'"></progress>',note=x=>wrap('note',esc(x)),metric=(a,b,c='')=>card(P(a)+'<strong class="stat">'+b+'</strong>'+c),avatar=()=>data.photo&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(data.photo)?'<img class="av" src="'+data.photo+'" alt="">':wrap('portrait',esc(user.name.slice(0,1))),pick=(f,val,all=false)=>'<select class="pick" aria-label="Subject" onchange="'+f+'">'+options([...(all?[[-1,allLabel]]:[]),...FIVE.map(i=>[i,subjects[i]])],val)+'</select>'
 const empty=()=>({v:4,ready:false,history:[],errors:{},notes:[],tasks:[],chat:[],goal:120,minutes:0,xp:0,days:[],earned:[],lessons:{},likes:[],drafts:{},favorites:[],volume:35})
 function enterDemo(m,p='home'){user={name:m?'Куратор':'Демо'};isDemo=true;mod=m;cloud=false;data={...empty(),...JSON.parse(storage['sanaV4'+m]||'{}')};user.name=data.name||user.name;sync();begin(p)}
-function quickTest(){enterDemo(false,'test')}
+function quickTest(){visit6('test')}
 function earned(k,n){if(!data.earned.includes(k)){data.earned.push(k);data.xp+=n}if(!data.days.includes(day()))data.days.push(day())}
 function state(i){return data.lessons[i]??={}}
 function flags(i){let x=state(i);return [!!x.video,!!x.response,!!x.fixed,x.quiz!=null]}
@@ -347,16 +489,27 @@ function setup(){
  ${chosen.length?wrap('row mute',B('Показать все предметы|Барлық пәндер|All subjects','chosen=[];render()','plain')):''}
  <div class="spread finalPick">${B(data.ready?'Отмена|Бас тарту|Cancel':'Выйти|Шығу|Sign out',data.ready?"route('courses')":'logout()','plain')}<button class="primary" onclick="acceptSet()" ${done?'':'disabled'}>${t('Продолжить|Жалғастыру|Continue')} · ${chosen.length}/2</button></div></section></main>`
 }
-function logo(){return `<button type="button" class="brand plain" aria-label="SANA" onclick="route('home')"><svg viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="14" fill="#164dff"/><path d="M33 12H20c-5 0-8 2-8 6s3 5 7 5h6c3 0 5 1 5 4s-2 5-6 5H10" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M31 7v10M26 12h10" stroke="#a1dcff" stroke-width="3.6" stroke-linecap="round"/></svg>SANA</button>`}
+function brandHome(){
+ modal.close()
+ if(page==='profile')draftImage=''
+ page=user?'welcome6':'home';catalogGroup=0;render();scrollTo(0,0)
+}
+function visit6(dest){
+ if(!user)return enterDemo(false,dest)
+ if(mod)return route('home')
+ if(dest==='setup')return data.ready?route('home'):route('setup')
+ route(dest)
+}
+function logo(){return `<button type="button" class="brand plain" title="${t(homeCopy)}" aria-label="SANA" onclick="brandHome()"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M2 17Q0 12 6 9L22 2Q24 1 27 2L46 11L24 21L14 16L9 19Z" fill="#538fff"/><path d="M46 11L46 20L25 30L5 21Q2 20 2 16V13L24 23Z" fill="#154af6"/><path d="M2 26L24 36L46 26V35L24 46L2 35Z" fill="#154af6"/></svg><span>SANA</span></button>`}
 function header(){
- let nav=user?row(B(mod?'Кабинет куратора|Куратор кабинеті|Tutor area':'Мой кабинет|Жеке кабинет|Workspace',"route('home')",'plain desktop','home')+(!mod&&data.ready&&page!=='setup'?B(swapCopy,'editTrack()','plain desktop') :'')):wrap('links',B(courses,"jump('courses')",'plain')+B('SANA AI',"jump('ai')",'plain')+B('Университеты|Университеттер|Universities',"jump('uni')",'plain'))
- return '<header><div class="wrap bar">'+logo()+nav+row(B(['RU','ҚАЗ','EN'][lang]+' ⌄','prefs()','plain')+B('<span aria-label="Theme">'+I('moon')+'</span>','prefs()','plain desktop')+(user?go('profile',avatar()+'<span class="desktop">'+esc(user.name.slice(0,14))+'</span>','plain account'):B(login,'auth(false)','plain desktop')+B('Регистрация|Тіркелу|Sign up','auth(true)','primary desktop')+B(login,'auth(false)','primary mobile')+B(I('menu'),'menu()','plain mobile')) )+'</div></header>'
+ let nav=user&&page!=='welcome6'?row(B(mod?'Кабинет куратора|Куратор кабинеті|Tutor area':'Мой кабинет|Жеке кабинет|Workspace',"route('home')",'plain desktop','home')+(!mod&&data.ready&&page!=='setup'?B(swapCopy,'editTrack()','plain desktop') :'')):wrap('links',B(homeCopy,'brandHome()','plain startLink')+B(courses,"jump('courses')",'plain')+B('SANA AI',"jump('ai')",'plain','ai')+B('Университеты|Университеттер|Universities',"jump('uni')",'plain'))
+ return '<header><div class="wrap bar">'+logo()+nav+row(B(['RU','ҚАЗ','EN'][lang]+' ⌄','prefs()','plain')+B('<span aria-label="Theme">'+I('moon')+'</span>','prefs()','plain desktop')+(user&&page==='welcome6'?B('Кабинет|Кабинет|Workspace',"route('home')",'primary')+B(I('menu'),'menu()','plain mobile'):user?go('profile',avatar()+'<span class="desktop">'+esc(user.name.slice(0,14))+'</span>','plain account'):B(login,'auth(false)','plain desktop')+B('Начать|Бастау|Start','auth(true)','primary desktop','arrow')+B(login,'auth(false)','primary mobile')+B(I('menu'),'menu()','plain mobile')) )+'</div></header>'
 }
 function glyph(i){return '<span class="glyph g'+i+'">'+symbols[i]+'</span>'}
 const allCourses='Все предметы|Барлық пәндер|All subjects'
 function tiles(){
- let ids=user?FIVE:catalogGroup===1?CORE:catalogGroup===2?ELECT:ALL
- return wrap('shelf',ids.map(i=>`<button class="subject" onclick="lesson(${i})"><span class="spread">${glyph(i)}<small>${t(CORE.includes(i)?mustCopy:optCopy)}</small></span><strong>${nameOf(i)}</strong>${user?bar(progressOf(i),16):''}<span class="spread"><small>${user?progressOf(i)+' / 16':t('4 видеоурока|4 бейнесабақ|4 lessons')}</small><b>${maxima[i]} ${t('балл.|балл|pts')}</b></span></button>`).join(''))
+ let ids=user&&page!=='welcome6'?FIVE:catalogGroup===1?CORE:catalogGroup===2?ELECT:ALL
+ return wrap('shelf',ids.map(i=>`<button class="subject" onclick="lesson(${i})"><span class="spread">${glyph(i)}<small>${t(CORE.includes(i)?mustCopy:optCopy)}</small></span><strong>${nameOf(i)}</strong>${user&&page!=='welcome6'?bar(progressOf(i),16):''}<span class="spread"><small>${user&&page!=='welcome6'?progressOf(i)+' / 16':t('4 видеоурока|4 бейнесабақ|4 lessons')}</small><b>${maxima[i]} ${t('балл.|балл|pts')}</b></span></button>`).join(''))
 }
 const colors=['#142e91','#1e58ff','#3595ff','#78c3ff','#a3e3fb']
 function wheel(ids){
@@ -368,7 +521,7 @@ let loopHandle,autoRing=0
 function spinPick(k,auto=false){
  let mount=$('#count')
  if(!mount)return
- if(!auto)clearInterval(loopHandle)
+ if(!auto)clearInterval(loopHandle);mount.animate?.([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:350})
  focusRing=(!auto&&focusRing===k)?-1:k
  let ids=previewPair.concat(CORE),v=focusRing===-1?140:maxima[ids[focusRing]]
  mount.textContent=v;$('#caption').textContent=focusRing<0?t('максимум|ең жоғары|maximum'):t('из 140 баллов|140 балдан|of 140 points')
@@ -380,22 +533,84 @@ function movement(){
  if(!$('#count')||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  let start=performance.now(),node=$('#count')
  function step(now){if(!node.isConnected||focusRing!==-1)return;let f=Math.min(1,Math.max(0,(now-start)/1150));node.textContent=Math.round(140*(1-(1-f)**3));if(f<1)requestAnimationFrame(step)}
- if(window.requestAnimationFrame)requestAnimationFrame(step)
+ if(window.requestAnimationFrame){
+ requestAnimationFrame(step)
+ const nums=[...document.querySelectorAll('[data-number]')]
+ function up(now){let f=Math.max(0,Math.min(1,(now-start)/970));for(const n of nums)if(n.isConnected)n.textContent=Math.round(Number(n.dataset.number)*(1-(1-f)**3));if(f<1&&node.isConnected)requestAnimationFrame(up)}
+ requestAnimationFrame(up)
+ }
  autoRing=0;loopHandle=setInterval(()=>{if(document.hidden||modal.open)return;spinPick([0,1,2,3,4,-1][autoRing++%6],true)},3600)
 }
 function graph(){let ids=previewPair.concat(CORE)
 return `<div class="graph"><div class="spread">${h('Из чего складываются баллы|ҰБТ балдары|Score breakdown')}<button class="plain resetRing" onclick="focusRing=-1;spinPick(-1)">Σ 140</button></div><div class="chartGrid"><div class="rotor">${wheel(ids)}<div class="counter"><b id="count">140</b><span id="caption">${t('максимум|ең жоғары|maximum')}</span></div></div><div class="legend">${ids.map((i,k)=>`<button data-key="${k}" onclick="spinPick(${k})"><i style="background:${colors[k]}"></i><span>${nameOf(i)}</span><b>${maxima[i]}</b></button>`).join('')}</div></div><div class="spread graphBottom"><small>${t('Профильная пара|Бейіндік жұп|Electives')}</small><select aria-label="Electives" onchange="previewPair=PAIRS[+this.value];render()">${options(PAIRS.map((p,i)=>[i,p.map(nameOf).join(' + ')]),PAIRS.findIndex(p=>p.every(x=>previewPair.includes(x))))}</select></div></div>`}
-function landing(){
-return `<main class="wrap front"><div class="mast"><div class="slogan"><span class="eyetext">${I('ai')} ${t('Бесплатная подготовка к ЕНТ|ҰБТ-ға тегін дайындық|Free UNT preparation')}</span><h1>${t('Твой путь к<br><em>140 баллам</em>|<em>140 балға</em><br>өз жолың|Your path to<br><em>140 points</em>')}</h1>${P('Выбирай профильные предметы, учись по неделям и проверяй себя на полном пробном ЕНТ.|Бейіндік пәндерді таңда, апта сайын дайындал және сынақ ҰБТ тапсыр.|Pick two electives, study week by week and take a complete practice exam.')}${row(B('Выбрать предметы|Пәндерді таңдау|Choose subjects',"enterDemo(false,'setup')",'primary')+B(examLabel,'quickTest()','plain','quiz'))}</div>${graph()}</div>
-<div class="factStrip">${[['18','Предметов|Пән|Subjects'],['72','Видеоурока|Бейнесабақ|Video lessons'],['120','Вопросов на ЕНТ|ҰБТ сұрағы|Exam questions'],['240','Минут на тест|Минут|Minutes per test']].map(([v,s])=>'<div><b>'+v+'</b><span>'+t(s)+'</span></div>').join('')}</div>
-<section id="courses"><div class="spread">${title('Каталог курсов|Курстар каталогы|Course catalog')}${row([allCourses,mustCopy,optCopy].map((x,i)=>B(x,'catalogGroup='+i+';render();jump("courses")'.replace('"courses"',"'courses'"),catalogGroup===i?'selected':'plain')).join(''))}</div>${tiles()}</section>
-<section class="two" id="ai">${card(tag('SANA AI')+title('Задай вопрос по теме|Сұрақ қой|Ask about a topic')+P('Разбери пример, найди формулу или составь план занятий.|Мысалды талда, формуланы тап немесе жоспар құр.|Review an example, look up a formula or plan your week.')+B('Открыть помощника|Көмекшіні ашу|Open tutor',"enterDemo(false,'ai')",'primary'),'soft')}<div id="uni" class="card stack">${tag('12 · KZ')+title('Университеты|Университеттер|Universities')+P('Посмотри кампусы и специальности вузов Казахстана.|Қазақстандағы кампустар мен мамандықтар.|Explore campuses and degree programs.')+B('Посмотреть вузы|ЖОО көру|Explore universities',"enterDemo(false,'uni')")}</div></section><footer class="spread">${logo()}${B('Настройки|Баптаулар|Settings','prefs()','plain','moon')}</footer></main>`
+function academy(){
+ const shades={cap:['#83d6ff','#3585ff','#2047f7','#1128b8'],rim:['#3a8aff','#152ad8','#080e83'],body:['#101877','#193ddc','#396bff','#1128af','#050e72'],pages:['#93b6f1','#f3faff','#fff'],paper:['#fff','#e0edff','#accfff'],gold:['#fff6ac','#ffca39','#f58a01']}
+ const defs=Object.entries(shades).map(([id,stops])=>'<linearGradient id="grad'+id+'" x2="100%" y2="'+(id==='body'?0:85)+'%">'+stops.map((s,i)=>'<stop offset="'+i/(stops.length-1)+'" stop-color="'+s+'"/>').join('')+'</linearGradient>').join('')
+ function book(y,r,white){
+ let cover=white?'paper':'cap',edge=white?'pages':'rim'
+ return `<g transform="translate(298 ${y}) rotate(${r})">
+ <path d="M-174 5L26 -69 178 -7V40Q180 45 172 49L-18 116Q-23 118 -30 115L-176 56Q-187 52 -185 31Q-185 9 -174 5" fill="url(#grad${edge})"/>
+ <path d="M-24 73L173 2Q162 24 172 41L-24 110Q-35 96 -24 73" fill="url(#gradpages)"/>
+ ${[9,16,28,32].map(k=>'<path d="M-23 '+(73+k)+'l190 -68" stroke="#9ab6ed" opacity=".42"/>').join('')}
+ <path d="M-174 4L14 -64Q24 -68 34 -64L175 -8Q185 -4 175 2L-18 72Q-24 74 -33 71Z" stroke="${white?'#fff':'#78b4ff'}" fill="url(#grad${cover})"/>
+ <path d="M-173 4L-24 66Q-33 93 -23 117L-175 56Q-194 49 -181 11Z" fill="url(#grad${white?'pages':'body'})"/>
+ <path d="M-145 20q-9 21 -2 42m7 -39q-9 21 -2 42m84 -8q-9 21 -2 42" fill="none" stroke="${white?'#abc2ef':'#8fbfff'}" stroke-width="3"/>
+ ${white?'<path d="M88 36l36 -13 4 49 -19 -5 -18 19Z" fill="url(#gradgold)"/>':''}</g>`
+ }
+ return `<div class="academy"><svg class="scene" viewBox="0 0 600 490" aria-hidden="true">
+ <defs>${defs}<radialGradient id="shade6"><stop stop-color="#112dc8" stop-opacity=".42"/><stop offset="1" stop-color="#2c53cb" stop-opacity="0"/></radialGradient><path id="star6" d="M0 -20Q2 -2 17 0Q2 2 0 20Q-2 2 -17 0Q-2 -2 0 -20" fill="currentColor"/></defs>
+ <g fill="none" stroke="#5689ff"><ellipse cx="300" cy="249" rx="284" ry="145" transform="rotate(-33 300 249)" stroke-dasharray="5 7" class="flight"/><ellipse cx="300" cy="251" rx="261" ry="177" transform="rotate(19 300 251)" opacity=".23"/></g>
+ <ellipse cx="300" cy="402" rx="237" ry="68" fill="url(#shade6)"/>
+ <g class="books6">${book(314,5,false)}${book(257,-6,true)}
+ <ellipse cx="296" cy="265" rx="149" ry="63" fill="url(#shade6)"/></g>
+ <g class="cap6">
+ <path d="M184 144L191 231Q286 312 408 229L414 143Z" fill="url(#gradbody)"/>
+ <path d="M185 147L191 196L289 241L411 187L414 139" fill="#101166" opacity=".34"/>
+ <path d="M104 132L295 65L498 131V144Q498 148 489 151L301 226Q294 229 286 226L110 152Q102 149 103 143Z" fill="url(#gradrim)"/>
+ <path d="M108 128L290 58Q297 55 307 59L492 126Q504 131 493 136L300 213Q294 215 287 212L108 138Q97 133 108 128Z" fill="url(#gradcap)" stroke="#8bbaff" stroke-width="2"/>
+ <path d="M298 135Q369 144 439 163L444 217" fill="none" stroke="#112580" stroke-width="9" opacity=".4"/>
+ <path d="M297 131Q372 140 439 158L444 216" fill="none" stroke="url(#gradgold)" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="296" cy="130" rx="17" ry="9" fill="url(#gradbody)"/><ellipse cx="296" cy="127" rx="15" ry="7" fill="url(#gradcap)"/>
+ <g class="tassel"><path d="M444 208Q429 224 430 274Q445 282 460 274Q458 219 444 208" fill="url(#gradgold)"/><circle cx="444" cy="211" r="10" fill="url(#gradgold)"/><path d="M436 223h17M444 229l-3 45M449 231l4 42" stroke="#e7800d" stroke-width="2"/></g></g>
+ <g class="glints"><use href="#star6" x="100" y="235"/><use href="#star6" x="521" y="91"/><use href="#star6" x="421" y="415"/><use href="#star6" x="190" y="52"/></g>
+ <g fill="url(#gradcap)"><circle cx="83" cy="333" r="13"/><circle cx="458" cy="59" r="7"/><circle cx="532" cy="309" r="10"/></g>
+ </svg>
+ <button class="float6 one6" onclick="jump('format')">${I('quiz')}<b>${t('120 вопросов|120 сұрақ|120 questions')}</b></button>
+ <button class="float6 two6" onclick="jump('courses')">${I('book')}<b>${t('5 предметов|5 пән|5 subjects')}</b></button></div>`
 }
-function lesson(i){subject=i;if(!user)enterDemo(false,'lesson');else route('lesson')}
+let tourSubject=0
+function previewWeeks(){
+ const list=weeks.filter(w=>w.s===tourSubject)
+ return '<div class="schedule6">'+list.map((w,i)=>'<button onclick="lesson('+tourSubject+')"><span>0'+(i+1)+'</span><div><small>'+t(weekLabel)+' '+(i+1)+'</small><b>'+esc(w.title)+'</b></div>'+I('arrow')+'</button>').join('')+'</div>'
+}
+function format6(){
+ return `<section id="format"><div class="spread">${title('Как устроена подготовка|Дайындық жоспары|How it works')}</div><div class="format6">${graph()}<div class="plan6">${spread(h('Первый месяц|Бірінші ай|First month'),'<select aria-label="'+t(courses)+'" onchange="tourSubject=+this.value;document.querySelector(\'.schedule6\').outerHTML=previewWeeks()">'+options(ALL.map(i=>[i,nameOf(i)]),tourSubject)+'</select>')}${previewWeeks()}</div></div></section>`
+}
+function facts6(){
+ const values=[['18','Предметов|Пән|Subjects','book'],['72','Видеоурока|Бейнесабақ|Video lessons','play'],['120','Вопросов на ЕНТ|ҰБТ сұрағы|Exam questions','quiz'],['240','Минут на тест|Минут|Minutes per test','clock']]
+ return '<div class="facts6">'+values.map(([n,label,icon],i)=>'<button onclick="'+(i<2?"jump('courses')":i===2?"jump('format')":"quickTest()")+'"><span>'+I(icon)+'</span><div><b data-number="'+n+'">'+n+'</b><small>'+t(label)+'</small></div></button>').join('')+'</div>'
+}
+function weekBars(){
+ return '<div class="weekBars">'+[0,1,2,3].map((n)=>{let count=weeks.reduce((v,w,i)=>v+(w.w===n&&FIVE.includes(w.s)?countWeek(i):0),0)
+ return '<button onclick="route(\'courses\')"><small>'+t(weekLabel)+' '+(n+1)+'</small><span class="segments6">'+Array.from({length:20},(_,k)=>'<i style="--j:'+k+'" class="'+(k<count?'filled':'')+'"></i>').join('')+'</span><b>'+count+'/20</b></button>'}).join('')+'</div>'
+}
+
+function landing(){
+return `<main class="wrap front"><div class="mast"><div class="slogan"><span class="eyetext">${I('ai')} ${t('Бесплатная подготовка к ЕНТ|ҰБТ-ға тегін дайындық|Free UNT preparation')}</span><h1>${t('Твой путь к<br><em>140 баллам</em>|<em>140 балға</em><br>өз жолың|Your path to<br><em>140 points</em>')}</h1>${P('Выбирай профильные предметы, учись по неделям и проверяй себя на полном пробном ЕНТ.|Бейіндік пәндерді таңда, апта сайын дайындал және сынақ ҰБТ тапсыр.|Pick two electives, study week by week and take a complete practice exam.')}${row(B(user&&(mod||data.ready)?'Мой кабинет|Жеке кабинет|Workspace':'Выбрать предметы|Пәндерді таңдау|Choose subjects',"visit6('setup')",'primary','arrow')+B(examLabel,'quickTest()','plain','quiz'))}</div>${academy()}</div>
+${facts6()}${format6()}
+<section id="courses"><div class="spread">${title('Каталог курсов|Курстар каталогы|Course catalog')}${row([allCourses,mustCopy,optCopy].map((x,i)=>B(x,'catalogGroup='+i+';render();jump("courses")'.replace('"courses"',"'courses'"),catalogGroup===i?'selected':'plain')).join(''))}</div>${tiles()}</section>
+<section class="two" id="ai">${card(tag('SANA AI')+title('Задай вопрос по теме|Сұрақ қой|Ask about a topic')+P('Разбери пример, найди формулу или составь план занятий.|Мысалды талда, формуланы тап немесе жоспар құр.|Review an example, look up a formula or plan your week.')+B('Открыть помощника|Көмекшіні ашу|Open tutor',"visit6('ai')",'primary'),'soft')}<div id="uni" class="card stack">${tag('12 · KZ')+title('Университеты|Университеттер|Universities')+P('Посмотри кампусы и специальности вузов Казахстана.|Қазақстандағы кампустар мен мамандықтар.|Explore campuses and degree programs.')+B('Посмотреть вузы|ЖОО көру|Explore universities',"visit6('uni')")}</div></section><footer class="spread">${logo()}${B('Настройки|Баптаулар|Settings','prefs()','plain','moon')}</footer></main>`
+}
+function lesson(i){subject=i
+ if(user&&page==='welcome6'&&!mod&&!CORE.includes(i)&&(!data.ready||!FIVE.includes(i))){
+ if(data.exam)return route('test')
+ chosen=[i];after='lesson';page='setup';render();scrollTo(0,0);return
+ }
+ if(!user)enterDemo(false,'lesson');else route('lesson')}
 function myCourses(){return (!mod?spread(P('Три обязательных и два профильных предмета|Үш міндетті және екі бейіндік пән|Three core subjects and two electives'),B(swapCopy,'editTrack()','selected')):'')+tiles()}
 function studentHome(){
  let e=latestExam(),ids=weeks.map((w,j)=>j).filter(j=>FIVE.includes(weeks[j].s)).sort((a,b)=>weeks[a].w-weeks[b].w||FIVE.indexOf(weeks[a].s)-FIVE.indexOf(weeks[b].s)),i=ids.find(j=>countWeek(j)<4)??ids[0],pct=Math.round(ids.reduce((n,id)=>n+countWeek(id),0)*1.25)
- return spread(title(t('Привет, |Сәлем, |Hi, ')+esc(user.name)+'!'),go('focus','Focus','','clock'))+wrap('dash',wrap('nextClass',tag(nameOf(weeks[i].s)+' / '+t(weekLabel)+' '+(weeks[i].w+1))+h(weeks[i].title)+P(t('За месяц выполнено|Айлық прогресс|Month progress')+' · '+pct+'%')+bar(pct)+B('Продолжить урок|Сабақты жалғастыру|Continue lesson','openBlock('+i+','+Math.max(0,flags(i).indexOf(false))+')'))+card(h(examLabel)+wrap('miniScore','<strong>'+(e?e.score:'—')+'</strong> / 140')+bar(e?.score||0,140)+go('test',data.exam?'Продолжить|Жалғастыру|Resume':examLabel,'primary')))+spread(h('Мои предметы|Пәндерім|My subjects'),B(swapCopy,'editTrack()','plain'))+tiles()+row(go('rank',data.xp+' XP','','star')+go('calendar',menus.calendar[0],'','clock'))
+ return spread(title(t('Привет, |Сәлем, |Hi, ')+esc(user.name)+'!'),go('focus','Focus','','clock'))+wrap('dash',wrap('nextClass','<div aria-hidden="true" class="progress6" style="--pct:'+pct+'%"><b>'+pct+'%</b></div>'+tag(nameOf(weeks[i].s)+' / '+t(weekLabel)+' '+(weeks[i].w+1))+h(weeks[i].title)+P(t('За месяц выполнено|Айлық прогресс|Month progress')+' · '+ids.reduce((n,id)=>n+countWeek(id),0)+' / 80')+B('Продолжить урок|Сабақты жалғастыру|Continue lesson','openBlock('+i+','+Math.max(0,flags(i).indexOf(false))+')'))+card(h(examLabel)+wrap('miniScore','<strong>'+(e?e.score:'—')+'</strong> / 140')+bar(e?.score||0,140)+go('test',data.exam?'Продолжить|Жалғастыру|Resume':examLabel,'primary')))+weekBars()+spread(h('Мои предметы|Пәндерім|My subjects'),B(swapCopy,'editTrack()','plain'))+tiles()+row(go('rank',data.xp+' XP','','star')+go('calendar',menus.calendar[0],'','clock'))
 }
 
 function monitorPlayer(){
