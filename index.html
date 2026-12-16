@@ -739,7 +739,7 @@ const samples7=[
  ['Оқушы 2',67,132,'132 балл жинады|132 балл жинады|Scored 132 points'],
  ['Оқушы 3',59,136,'136 балл жинады|136 балл жинады|Scored 136 points'],
  ['Оқушы 4',69,124,'Соңғы ҰБТ-да 124 балл жинады|Соңғы ҰБТ-да 124 балл жинады|Scored 124 on the final UNT']]
-function results7(){return deckSection7('results','stories','Оқушылардың нәтижелері|Оқушылардың нәтижелері|Student results')}
+function results7(){return deckSection7('results','stories','Результаты учеников|Оқушылардың нәтижелері|Student results')}
 function deck7(key){
  let k=slides7[key]
  if(key==='stories'){
@@ -766,7 +766,7 @@ const plansData7=[
  [examLabel,'140 баллов|140 балл|140 points','Проверь стартовый уровень и найди темы для повторения.|Бастапқы деңгейіңді анықтап, қайталайтын тақырыптарды тап.|Check your starting level and identify topics to review.','Таймер на 240 минут, отметки сложных вопросов, результаты и банк ошибок.|240 минуттық таймер, сұрақтарды белгілеу, нәтиже мен қателер банкі.|240-minute timer, flags, scores and a mistake bank.']]
 function planStart7(i){visit6(i?'test':'courses')}
 function planInfo7(i){let [n,a,d,x]=plansData7[i];pop(n,tag(t(a))+P(d)+P(x)+B(join7,'planStart7('+i+')','primary'))}
-function plans7(){return '<section id="plans">'+title('Дайындық курсын таңда|Дайындық курсын таңда|Choose your course')+wrap('plans7',[1,2,3,4].map((n,i)=>card(tag(n+' пән|'+n+' пән|'+n+' subjects')+'<strong class="price7">'+[30000,45000,55000,65000][i].toLocaleString('kk-KZ')+' ₸</strong>'+h('Жүйелі дайындық|Жүйелі дайындық|Structured preparation')+P('Таңдаған пәндерің бойынша сабақтар, тапсырмалар және апта сайынғы жоспар.|Таңдаған пәндерің бойынша сабақтар, тапсырмалар және апта сайынғы жоспар.|Lessons, exercises and a weekly plan for your subjects.')+B(join7,"jump('enrol')",'primary'))).join(''))+'</section>'}
+function plans7(){return '<section id="plans">'+title('Дайындық курсын таңда|Дайындық курсын таңда|Choose your course')+wrap('plans7',[1,2,3,4].map((n,i)=>card(tag(n+' предмет|'+n+' пән|'+n+' subjects')+'<strong class="price7">'+[30000,45000,55000,65000][i].toLocaleString('kk-KZ')+' ₸</strong>'+h('Курс подготовки|Дайындық курсы|Preparation course')+P('Уроки, задания и план на каждую неделю по выбранным предметам.|Таңдаған пәндер бойынша сабақтар, тапсырмалар және апталық жоспар.|Lessons, exercises and a weekly plan for your subjects.')+B(join7,"jump('enrol')",'primary'))).join(''))+'</section>'}
 const news7=[
  ['calendar','Первый месяц в SANA|SANA-дағы алғашқы ай|Your first month','Как распределить пять предметов по дням|Бес пәнді күндерге қалай бөлуге болады|Schedule five subjects across the week','Выдели по одному дню на предмет. Сначала посмотри видео, затем реши задачу без подсказок. На выходных вернись к ошибкам и пройди квиз повторно.|Әр пәнге бір күн бөл. Алдымен бейнесабақты көр, кейін есепті көмексіз шығар. Демалыста қатені талдап, квизді қайта өт.|Study one subject per day. Watch the lesson and try the homework without hints. On the weekend review mistakes and retry the quiz.'],
  ['quiz','Пробное ЕНТ|Сынақ ҰБТ|Mock UNT','Как уложиться в четыре часа|Төрт сағатты тиімді пайдалану|How to manage four hours','На 120 заданий в среднем есть две минуты на вопрос. Начни с понятных задач, отмечай сложные и оставь время на проверку ответов.|120 тапсырманың әрқайсысына орташа екі минут бар. Жеңілінен баста, күрделісін белгілеп, тексеруге уақыт қалдыр.|You have two minutes per question on average. Tackle familiar questions first, flag difficult ones and leave time for review.'],
