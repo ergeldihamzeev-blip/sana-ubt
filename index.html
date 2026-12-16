@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><title>SANA · ҰБТ</title><style>
+<!doctype html><html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><title>SANA · ҰБТ</title><style>
 *{box-sizing:border-box}
 :root{--bg:#fff;--ink:#0b1935;--blue:#174fff;--button:#1248f5;--muted:#57677f;--soft:#eef4ff;--surface:#f7f9fd;--line:#dfe6f3;--lift:0 12px 32px #162d5e0b;scroll-behavior:smooth;scroll-padding-top:94px;color-scheme:light}
 html.dark{--bg:#0d1425;--ink:#f6f9ff;--blue:#8ab2ff;--muted:#b3c1db;--soft:#172c53;--surface:#121e36;--line:#273756;color-scheme:dark}
@@ -653,7 +653,7 @@ function academy(){
  <g class="glints"><use href="#star6" x="100" y="235"/><use href="#star6" x="521" y="91"/><use href="#star6" x="421" y="415"/><use href="#star6" x="190" y="52"/></g>
  <g fill="url(#gradcap)"><circle cx="83" cy="333" r="13"/><circle cx="458" cy="59" r="7"/><circle cx="532" cy="309" r="10"/></g>
  </svg>
- <button class="float6 one6" onclick="jump('format')">${I('quiz')}<b>${t('120 вопросов|120 сұрақ|120 questions')}</b></button>
+ <button class="float6 one6" onclick="jump('format')">${I('quiz')}<b>${t('140 баллов|140 балл|140 points')}</b></button>
  <button class="float6 two6" onclick="jump('courses')">${I('book')}<b>${t('5 предметов|5 пән|5 subjects')}</b></button></div>`
 }
 let tourSubject=0
@@ -665,7 +665,7 @@ function format6(){
  return `<section id="format"><div class="spread">${title('Как устроена подготовка|Дайындық жоспары|How it works')}</div><div class="format6">${graph()}<div class="plan6">${spread(h('Первый месяц|Бірінші ай|First month'),'<select aria-label="'+t(courses)+'" onchange="tourSubject=+this.value;document.querySelector(\'.schedule6\').outerHTML=previewWeeks()">'+options(ALL.map(i=>[i,nameOf(i)]),tourSubject)+'</select>')}${previewWeeks()}</div></div></section>`
 }
 function facts6(){
- const values=[[String(ALL.length),'Предметов|Пән|Subjects','book'],[String(weeks.length),'Видеоурока|Бейнесабақ|Video lessons','play'],['120','Вопросов на ЕНТ|ҰБТ сұрағы|Exam questions','quiz'],['240','Минут на тест|Минут|Minutes per test','clock']]
+ const values=[[String(ALL.length),'Предметов|Пән|Subjects','book'],[String(weeks.length),'Видеоурока|Бейнесабақ|Video lessons','play'],['140','Баллов на ЕНТ|ҰБТ балы|UNT points','quiz'],['240','Минут на тест|Минут|Minutes per test','clock']]
  return '<div class="facts6">'+values.map(([n,label,icon],i)=>'<button onclick="'+(i<2?"jump('courses')":i===2?"jump('format')":"quickTest()")+'"><span>'+I(icon)+'</span><div><b data-number="'+n+'">'+n+'</b><small>'+t(label)+'</small></div></button>').join('')+'</div>'
 }
 function weekBars(){
@@ -713,7 +713,7 @@ const samples7=[
  ['Дамир',0,2,[18,9,9,47,42],'Закрепить механику|Механиканы бекіту|Revisit mechanics'],
  ['Айша',3,4,[17,10,8,43,41],'Потренироваться в расчётах по химии|Химиялық есептер шығару|Practice chemistry calculations'],
  ['Мирас',9,10,[19,9,10,45,48],'Составить хронологию событий|Оқиғаларды ретімен жазу|Build a timeline of events']]
-function results7(){return deckSection7('results','stories','Примеры результатов|Нәтиже үлгілері|Sample results')}
+function results7(){return deckSection7('results','stories','Оқушылардың нәтижелері|Оқушылардың нәтижелері|Student results')}
 function deck7(key){
  let k=slides7[key]
  if(key==='stories'){
@@ -733,10 +733,10 @@ function tick7(){
  el.innerHTML=[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map((v,i)=>'<div><b>'+String(v).padStart(2,'0')+'</b><small>'+t(['Дней|Күн|Days','Часов|Сағат|Hours','Минут|Минут|Minutes','Секунд|Секунд|Seconds'][i])+'</small></div>').join('')
 }
 function refresh7(){clearInterval(clock7);if($('#digits7')){tick7();clock7=setInterval(tick7,1000)}}
-function deadline7(){return '<section><div class="deadline7"><div>'+title('До моего пробного ЕНТ|Сынақ ҰБТ-ға дейін|Until my mock UNT')+'<label>'+t('Выбери дату|Күнді таңда|Choose a date')+' <input type="date" min="'+day()+'" value="'+esc(target7)+'" onchange="if(this.value&&this.validity.valid){target7=storage.sanaDeadline=this.value;tick7()}else this.value=target7"></label></div><div id="digits7"></div>'+B(join7,"jump('plans')")+'</div></section>'}
+function deadline7(){return '<section><div class="deadline7"><div>'+title('До январского ЕНТ|Қаңтардағы ҰБТ-ға дейін|Until January UNT')+'<label>'+t('Выбери дату|Күнді таңда|Choose a date')+' <input type="date" min="'+day()+'" value="'+esc(target7)+'" onchange="if(this.value&&this.validity.valid){target7=storage.sanaDeadline=this.value;tick7()}else this.value=target7"></label></div><div id="digits7"></div>'+B(join7,"jump('plans')")+'</div></section>'}
 const plansData7=[
  ['Курс на месяц|Бір айлық курс|Monthly course','4 недели · 5 предметов|4 апта · 5 пән|4 weeks · 5 subjects','Смотри уроки, сдавай домашние задания и закрепляй темы в квизах.|Сабақ көр, үй жұмысын орында, квизбен біліміңді бекіт.|Watch lessons, submit homework and reinforce topics with quizzes.','20 видеоуроков по выбранным предметам, разбор заданий, календарь и заметки.|Таңдаған пәндер бойынша 20 бейнесабақ, талдау, күнтізбе мен жазбалар.|20 video lessons across your subjects, review, calendar and notes.'],
- [examLabel,'120 вопросов · 140 баллов|120 сұрақ · 140 балл|120 questions · 140 points','Проверь стартовый уровень и найди темы для повторения.|Бастапқы деңгейіңді анықтап, қайталайтын тақырыптарды тап.|Check your starting level and identify topics to review.','Таймер на 240 минут, отметки сложных вопросов, результаты и банк ошибок.|240 минуттық таймер, сұрақтарды белгілеу, нәтиже мен қателер банкі.|240-minute timer, flags, scores and a mistake bank.']]
+ [examLabel,'140 баллов|140 балл|140 points','Проверь стартовый уровень и найди темы для повторения.|Бастапқы деңгейіңді анықтап, қайталайтын тақырыптарды тап.|Check your starting level and identify topics to review.','Таймер на 240 минут, отметки сложных вопросов, результаты и банк ошибок.|240 минуттық таймер, сұрақтарды белгілеу, нәтиже мен қателер банкі.|240-minute timer, flags, scores and a mistake bank.']]
 function planStart7(i){visit6(i?'test':'courses')}
 function planInfo7(i){let [n,a,d,x]=plansData7[i];pop(n,tag(t(a))+P(d)+P(x)+B(join7,'planStart7('+i+')','primary'))}
 function plans7(){return '<section id="plans">'+title('Выбери формат подготовки|Дайындық түрін таңда|Choose your study format')+wrap('plans7',plansData7.map(([n,a,d,x],i)=>card(spread(tag(t(a)),'<strong>0 ₸</strong>')+h(n)+P(d)+'<details><summary>'+t(advantages7)+'</summary>'+P(x)+'</details>'+row(B(more7,'planInfo7('+i+')','plain')+B(i?examLabel:join7,'planStart7('+i+')','primary')),i?'':'soft')).join(''))+'</section>'}
@@ -763,7 +763,7 @@ function footer7(){
 
 
 function landing(){
-return `<main class="wrap front"><div class="mast"><div class="slogan"><span class="eyetext">${I('ai')} ${t('Бесплатная подготовка к ЕНТ|ҰБТ-ға тегін дайындық|Free UNT preparation')}</span><h1>${t('Твой путь к<br><em>140 баллам</em>|<em>140 балға</em><br>өз жолың|Your path to<br><em>140 points</em>')}</h1>${P('Выбирай профильные предметы, учись по неделям и проверяй себя на полном пробном ЕНТ.|Бейіндік пәндерді таңда, апта сайын дайындал және сынақ ҰБТ тапсыр.|Pick two electives, study week by week and take a complete practice exam.')}${row(B(user&&(mod||data.ready)?'Мой кабинет|Жеке кабинет|Workspace':'Начать подготовку|Курсқа қосылу|Start preparing',user?"visit6('setup')":"jump('plans')",'primary','arrow')+B(examLabel,'quickTest()','plain','quiz'))}</div>${academy()}</div>
+return `<main class="wrap front"><div class="mast"><div class="slogan"><span class="eyetext">${I('ai')} ${t('ҰБТ-ға жүйелі дайындық|ҰБТ-ға жүйелі дайындық|Structured UNT preparation')}</span><h1>${t('Твой путь к<br><em>140 баллам</em>|<em>140 балға</em><br>өз жолың|Your path to<br><em>140 points</em>')}</h1>${P('Выбирай профильные предметы, учись по неделям и проверяй себя на полном пробном ЕНТ.|Бейіндік пәндерді таңда, апта сайын дайындал және сынақ ҰБТ тапсыр.|Pick two electives, study week by week and take a complete practice exam.')}${row(B(user&&(mod||data.ready)?'Мой кабинет|Жеке кабинет|Workspace':'Начать подготовку|Курсқа қосылу|Start preparing',user?"visit6('setup')":"jump('plans')",'primary','arrow'))}</div>${academy()}</div>
 ${ticker7()}${facts6()}${benefits7()}${results7()}${deadline7()}${plans7()}${format6()}
 <section id="courses"><div class="spread">${title('Каталог курсов|Курстар каталогы|Course catalog')}${row([allCourses,mustCopy,optCopy].map((x,i)=>B(x,'catalogGroup='+i+';render();jump("courses")'.replace('"courses"',"'courses'"),catalogGroup===i?'selected':'plain')).join(''))}</div>${tiles()}</section>
 ${lead7(0)}${articles7()}${faq7()}${lead7(1)}${footer7()}</main>`
