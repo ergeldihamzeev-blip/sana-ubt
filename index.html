@@ -277,9 +277,35 @@ header .bar{padding-inline:9px}.slogan button svg{display:none}.slogan button{pa
 }
 @media(prefers-reduced-motion:reduce){.ticker7{overflow:auto}.ticker7 button[aria-hidden]{display:none}}
 
+
+/* SANA landing refresh */
+.front .mast{gap:4%;padding-top:clamp(54px,7vw,105px);padding-bottom:clamp(45px,5vw,76px)}
+.front .slogan h1{font-size:clamp(58px,7vw,96px);line-height:.98}
+.front .graph{border-radius:34px;background:radial-gradient(ellipse at 72% 24%,#bcd4ff66,transparent 42%),linear-gradient(145deg,var(--surface),var(--bg) 62%);box-shadow:0 30px 80px #123c901c, inset 0 1px #ffffffb3}
+.front .graph:after{content:"SANA · 140";position:absolute;right:25px;top:19px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue);opacity:.7}
+.front .academy .scene{filter:drop-shadow(0 25px 26px #174fff25);transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .4s}
+.front .academy:hover .scene{transform:translateY(-9px) scale(1.035);filter:drop-shadow(0 34px 30px #174fff40)}
+.front .books6{transform-origin:300px 300px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.front .academy:hover .books6{transform:translateY(-16px) rotate(-2deg)}
+.float6{backdrop-filter:blur(16px);border-color:#ffffffb0;box-shadow:0 18px 50px #09297c24}
+.float6:hover{transform:translateY(-7px) scale(1.04)}
+.front .overviewGrid7>div{min-height:105px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.front .overviewGrid7>div:hover{transform:translateY(-6px);box-shadow:0 18px 38px #123c9018;border-color:color-mix(in srgb,var(--blue) 38%,var(--line))}
+.front .cards7 article{min-height:210px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.front .cards7 article:hover{transform:translateY(-8px);box-shadow:0 24px 55px #143a821f;border-color:#98b7ff}
+.front .story7{grid-template-columns:.8fr 1.2fr;align-items:center;gap:22px;background:radial-gradient(ellipse at 0 0,#c9dcff80,transparent 48%),linear-gradient(135deg,var(--surface),var(--bg));border-radius:32px;min-height:260px}
+.front .storyScore7{padding:25px;border-radius:24px;background:var(--bg);box-shadow:0 16px 45px #0c347213}
+.front .storyScore7 strong{display:block;font-size:clamp(58px,8vw,94px);line-height:1;letter-spacing:-.075em;color:var(--blue)}
+.front .storyScore7 strong small{font-size:19px;letter-spacing:0}
+.front .people7 button{border-radius:30px;padding:12px 18px}
+.front .people7 .selected{background:var(--button);color:white}
+.front .plans7 .card{position:relative;overflow:hidden;border-radius:28px;transition:transform .25s,box-shadow .25s}
+.front .plans7 .card:hover{transform:translateY(-7px);box-shadow:0 24px 55px #123c9021}
+.front .price7{font-size:clamp(29px,3vw,42px);letter-spacing:-.06em;color:var(--blue)}
+@media(max-width:700px){.front .story7{grid-template-columns:1fr}.front .mast{padding-top:42px}.front .slogan h1{font-size:clamp(51px,13vw,74px)}}
 </style><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
 const $=s=>document.querySelector(s),storage=(()=>{try{return localStorage}catch{return {}}})(),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let lang=storage.lang||({kk:1,en:2,ru:0}[navigator.language.slice(0,2)]??0),theme=storage.theme||'light'
+let lang=storage.lang??({ru:0,kk:1,en:2}[navigator.language.slice(0,2)]??0),theme=storage.theme||'light'
 const t=s=>{let a=String(s).split('|');return a.length===3?a[lang]||a[0]:String(s)}, media=matchMedia('(prefers-color-scheme: dark)')
 function palette(){document.documentElement.classList.toggle('dark',theme=='dark'||theme=='system'&&media.matches)}
 media.onchange=palette
