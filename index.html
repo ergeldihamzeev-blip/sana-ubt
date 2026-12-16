@@ -305,7 +305,7 @@ header .bar{padding-inline:9px}.slogan button svg{display:none}.slogan button{pa
 @media(max-width:700px){.front .story7{grid-template-columns:1fr}.front .mast{padding-top:42px}.front .slogan h1{font-size:clamp(51px,13vw,74px)}}
 </style><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>
 const $=s=>document.querySelector(s),storage=(()=>{try{return localStorage}catch{return {}}})(),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let lang=storage.lang??({ru:0,kk:1,en:2}[navigator.language.slice(0,2)]??0),theme=storage.theme||'light'
+let lang=storage.langV2??0,theme=storage.theme||'light'
 const t=s=>{let a=String(s).split('|');return a.length===3?a[lang]||a[0]:String(s)}, media=matchMedia('(prefers-color-scheme: dark)')
 function palette(){document.documentElement.classList.toggle('dark',theme=='dark'||theme=='system'&&media.matches)}
 media.onchange=palette
@@ -318,7 +318,7 @@ let user=null,data={},page='home',expanded=false,subject=1,q=null,online=locatio
 function notify(s){$('#toast').textContent=t(s);clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#toast').textContent='',3500)}
 function pop(s,body){$('#modal').innerHTML='<div class="stack"><div class="spread">'+h(s)+B('×','modal.close()','plain')+'</div>'+body+'</div>';if(!modal.open)modal.showModal()}
 function prefs(){pop('Настройки|Баптаулар|Settings',h('Язык|Тіл|Language')+row(['Русский','Қазақша','English'].map((a,i)=>B(a,'language('+i+')',lang==i?'selected':'')).join(''))+h('Оформление|Тақырып|Appearance')+row(['Светлая|Күндізгі|Light','Тёмная|Түнгі|Dark','Системная|Жүйелік|System'].map((x,i)=>B(x,'setTheme('+i+')',theme==['light','dark','system'][i]?'selected':'')).join('')))}
-function language(i){storage.lang=lang=i;render();prefs()}
+function language(i){storage.langV2=lang=i;render();prefs()}
 function setTheme(i){storage.theme=theme=['light','dark','system'][i];palette();prefs()}
 function jump(s){modal.close();document.getElementById(s).scrollIntoView()}
 
